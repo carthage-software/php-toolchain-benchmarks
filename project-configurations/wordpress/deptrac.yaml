@@ -1,0 +1,104 @@
+# Mirrors the perimeter rules of mago.toml. Deptrac only checks dependencies between layers, so the
+# structural `must-extend` rules have no equivalent here.
+deptrac:
+  paths:
+    - {{WORKSPACE}}/src
+    - {{WORKSPACE}}/tests
+  exclude_files:
+    - '#/src/js/#'
+  cache_file: {{CACHE_DIR}}/deptrac.cache
+  analyser:
+    types:
+      - class
+      - class_superglobal
+      - file
+      - function
+      - function_call
+      - function_superglobal
+      - use
+  layers:
+    # Global-namespace code: everything scanned, minus what declares a namespace.
+    - name: Global
+      collectors:
+        - type: bool
+          must:
+            - type: directory
+              value: {{WORKSPACE}}/(src|tests)/
+          must_not:
+            - type: classLike
+              value: \\
+            - type: functionName
+              value: \\
+            - type: directory
+              value: {{WORKSPACE}}/src/wp-includes/(Requests/src/|PHPMailer/|SimplePie/src/|class-avif-info\.php|php-ai-client/(src|third-party)/|sodium_compat/namespaced/|sodium_compat/lib/(constants|sodium_compat)\.php)
+            - type: directory
+              value: {{WORKSPACE}}/tests/phpstan/
+    # Namespaces the global namespace may depend on, next to itself and PHP.
+    - name: Requests
+      collectors:
+        - type: classLike
+          value: ^WpOrg\\Requests\\
+        - type: directory
+          value: {{WORKSPACE}}/src/wp-includes/Requests/src/
+    - name: PHPMailer
+      collectors:
+        - type: classLike
+          value: ^PHPMailer\\PHPMailer\\
+        - type: directory
+          value: {{WORKSPACE}}/src/wp-includes/PHPMailer/
+    - name: SimplePie
+      collectors:
+        - type: classLike
+          value: ^SimplePie\\
+        - type: directory
+          value: {{WORKSPACE}}/src/wp-includes/SimplePie/src/
+    - name: Avifinfo
+      collectors:
+        - type: classLike
+          value: ^Avifinfo\\
+        - type: functionName
+          value: ^Avifinfo\\
+        - type: directory
+          value: {{WORKSPACE}}/src/wp-includes/class-avif-info\.php
+    - name: PHPUnit
+      collectors:
+        - type: classLike
+          value: ^PHPUnit\\
+    - name: PHPUnitPolyfills
+      collectors:
+        - type: classLike
+          value: ^Yoast\\PHPUnitPolyfills\\
+    # Every other namespace, PHP's own excepted: not permitted for the global namespace.
+    - name: Other
+      collectors:
+        - type: bool
+          must:
+            - type: classLike
+              value: \\
+          must_not:
+            - type: classLike
+              value: ^(?i)(WpOrg\\Requests|PHPMailer\\PHPMailer|SimplePie|Avifinfo|PHPUnit|Yoast\\PHPUnitPolyfills|BcMath|Dba|Dom|FFI|FTP|IMAP|LDAP|Odbc|Pcntl|Pdo|PgSql|Random|Soap|Uri)\\
+  ruleset:
+    Global:
+      - Requests
+      - PHPMailer
+      - SimplePie
+      - Avifinfo
+      - PHPUnit
+      - PHPUnitPolyfills
+    # Bundled third-party libraries only depend on themselves and PHP.
+    Requests: ~
+    PHPMailer: ~
+    SimplePie: ~
+    Avifinfo: ~
+    PHPUnit: ~
+    PHPUnitPolyfills: ~
+    # Not covered by a rule: unrestricted.
+    Other:
+      - Global
+      - Requests
+      - PHPMailer
+      - SimplePie
+      - Avifinfo
+      - PHPUnit
+      - PHPUnitPolyfills
