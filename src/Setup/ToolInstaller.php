@@ -38,8 +38,8 @@ final readonly class ToolInstaller
         ['phpstan',      'phpstan/phpstan',           '2.3.0'],
         ['psalm',        'vimeo/psalm',               '6.19.1'],
         ['phan',         'phan/phan',                 '6.0.7'],
-        ['deptrac',      'deptrac/deptrac',           '4.7.2'],
-        ['structarmed',  'boundwize/structarmed',     '0.19.3'],
+        ['deptrac',      'deptrac/deptrac',           '4.7.3'],
+        ['structarmed',  'boundwize/structarmed',     '0.22.24'],
     ];
 
     /**

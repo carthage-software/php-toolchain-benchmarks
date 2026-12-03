@@ -74,7 +74,7 @@ final readonly class CommandBuilder
 
     /**
      * Build the command for uncached (cold start) runs.
-     * Only differs from build() for Psalm (adds --no-cache).
+     * Only differs from build() for Psalm and StructArmed (adds --no-cache).
      *
      * @param non-empty-string $workspace
      * @param non-empty-string $configDir
@@ -90,7 +90,7 @@ final readonly class CommandBuilder
     ): string {
         $cmd = self::build($instance, $tools, $project, $workspace, $configDir);
 
-        if ($instance->tool === Tool::Psalm) {
+        if ($instance->tool === Tool::Psalm || $instance->tool === Tool::StructArmed) {
             return $cmd . ' --no-cache';
         }
 
