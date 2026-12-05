@@ -1,0 +1,8 @@
+# Mirrors phpstan.neon: pun's "phpstan/level_9" preset runs the rules of PHPStan level 9.
+[php]
+version = "8.0"
+
+[analyse]
+preset = "phpstan/level_9"
+paths = ["{{WORKSPACE}}/src", "{{WORKSPACE}}/tests"]
+exclude = ["{{WORKSPACE}}/src/js"]

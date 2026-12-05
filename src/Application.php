@@ -36,7 +36,7 @@ final class Application
         $rest = Vec\slice($args, 1);
 
         return match ($command) {
-            'setup' => Setup\Setup::run($rootDir),
+            'setup' => Setup\Setup::run($rootDir, self::phpBinary($rest)),
             'run' => self::runBenchmark($rootDir, $rest),
             'build' => Site\SiteBuilder::run($rootDir),
             'help', '--help', '-h' => self::printUsage(),
@@ -89,12 +89,31 @@ final class Application
         return $benchmark->execute();
     }
 
+    /**
+     * The `--php-binary` argument, or the PHP running this script.
+     *
+     * @param list<string> $args
+     *
+     * @return non-empty-string
+     */
+    private static function phpBinary(array $args): string
+    {
+        foreach ($args as $i => $arg) {
+            $binary = $args[$i + 1] ?? '';
+            if ($arg === '--php-binary' && $binary !== '') {
+                return $binary;
+            }
+        }
+
+        return \PHP_BINARY;
+    }
+
     private static function printUsage(): int
     {
         Output::write('PHP Toolchain Benchmarks');
         Output::blank();
         Output::write('Usage:');
-        Output::write('  ./src/main.php setup            Setup: clone projects, install deps');
+        Output::write('  ./src/main.php setup [--php-binary PATH]  Setup: clone projects, install deps');
         Output::write('  ./src/main.php run [OPTIONS]    Run benchmarks');
         Output::write('  ./src/main.php build            Build HTML results page');
         Output::blank();

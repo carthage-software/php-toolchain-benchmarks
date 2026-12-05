@@ -43,11 +43,35 @@ final readonly class CommandBuilder
             Tool::PhpCsFixer => 'env PHP_CS_FIXER_IGNORE_ENV=1 '
                 . self::phpToolCommand($tools, $instance, $configDir, 'fix --dry-run --config='),
             Tool::Phpcs => self::phpToolCommand($tools, $instance, $configDir, '--standard='),
-            Tool::PhpStan => self::phpToolCommand($tools, $instance, $configDir, 'analyse --configuration=')
-                . ' --memory-limit=-1',
+            // Pun takes the working directory as the project root, and refuses projects whose composer.json
+            // allows PHP < 8.3 (WordPress) unless told to ignore that constraint.
+            Tool::PunAnalyze => Str\format(
+                'cd %s && env PUN_IGNORE_PHP_CONSTRAINT=1 %s analyse --config %s/pun.toml --format raw',
+                $workspace,
+                $tools->nativeBinaryFor($instance),
+                $configDir,
+            ),
+            // PHPStan restarts itself with Turbo when the extension ships next to its phar; the plain
+            // install has it removed (see PostInstall).
+            Tool::PhpStan, Tool::PhpStanTurbo => self::phpToolCommand(
+                $tools,
+                $instance,
+                $configDir,
+                'analyse --configuration=',
+            ) . ' --memory-limit=-1',
             Tool::Psalm => self::phpToolCommand($tools, $instance, $configDir, '--config=') . ' --show-info',
-            Tool::Phan => "env TMPDIR={$tools->rootDir}/cache/{$project->value}/{$instance->installSlug} "
-                . self::phpToolCommand($tools, $instance, $configDir, '--config-file ')
+            Tool::Phan,
+            Tool::PhanHelpers,
+                => "env TMPDIR={$tools->rootDir}/cache/{$project->value}/{$instance->installSlug} "
+                . self::phpToolCommand(
+                    $tools,
+                    $instance,
+                    $configDir,
+                    '--config-file ',
+                    $instance->tool === Tool::PhanHelpers
+                        ? '-dextension=' . $tools->phanHelpersExtensionFor($instance->installSlug)
+                        : '',
+                )
                 . ' --memory-limit -1 --allow-polyfill-parser',
             Tool::MagoGuard => self::magoCommand(
                 $tools,
@@ -169,11 +193,12 @@ final readonly class CommandBuilder
         ToolInstance $instance,
         string $configDir,
         string $configFlag,
+        string $phpFlags = '',
     ): string {
         return Str\format(
             '%s %s %s %s%s/%s',
             $tools->phpBinary,
-            ToolPaths::OPCACHE_FLAGS,
+            Str\trim(ToolPaths::OPCACHE_FLAGS . ' ' . $phpFlags),
             $tools->toolBin($instance),
             $configFlag,
             $configDir,

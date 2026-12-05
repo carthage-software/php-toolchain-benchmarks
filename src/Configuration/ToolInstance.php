@@ -53,18 +53,19 @@ final readonly class ToolInstance
      */
     public function isAvailable(string $rootDir): bool
     {
+        $tools = ToolPaths::resolve($rootDir);
         if ($this->tool->isNative()) {
-            $tools = ToolPaths::resolve($rootDir);
-
-            return Filesystem\is_file($tools->magoBinaryFor($this->installSlug));
+            return Filesystem\is_file($tools->nativeBinaryFor($this));
         }
 
-        return Filesystem\is_file(Str\format(
-            '%s/tools/%s/vendor/bin/%s',
-            $rootDir,
-            $this->installSlug,
-            $this->tool->getPackageName(),
-        ));
+        if (
+            $this->tool === Tool::PhanHelpers
+            && !Filesystem\is_file($tools->phanHelpersExtensionFor($this->installSlug))
+        ) {
+            return false;
+        }
+
+        return Filesystem\is_file($tools->toolBin($this));
     }
 
     /**

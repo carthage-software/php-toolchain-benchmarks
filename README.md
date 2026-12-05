@@ -12,10 +12,12 @@ Execution time is measured using a built-in profiler with multiple runs. Peak me
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Formatters**          | [Mago Fmt](https://github.com/carthage-software/mago), [Pretty PHP](https://github.com/lkrms/pretty-php)                                                                         |
 | **Linters**             | [Mago Lint](https://github.com/carthage-software/mago), [PHP-CS-Fixer](https://github.com/PHP-CS-Fixer/PHP-CS-Fixer), [PHPCS](https://github.com/PHPCSStandards/PHP_CodeSniffer) |
-| **Analyzers**           | [Mago](https://github.com/carthage-software/mago), [PHPStan](https://github.com/phpstan/phpstan), [Psalm](https://github.com/vimeo/psalm), [Phan](https://github.com/phan/phan)  |
+| **Analyzers**           | [Mago](https://github.com/carthage-software/mago), [Pun](https://github.com/shipfastlabs/pun), [PHPStan](https://github.com/phpstan/phpstan) (with and without [Turbo](https://github.com/phpstan/turbo-ext)), [Psalm](https://github.com/vimeo/psalm), [Phan](https://github.com/phan/phan) (with and without [phan_helpers](https://github.com/phan/phan_helpers)) |
 | **Architecture Guards** | [Mago Guard](https://github.com/carthage-software/mago), [Deptrac](https://github.com/deptrac/deptrac), [StructArmed](https://github.com/boundwize/structarmed)                  |
 
 Multiple versions of the same tool can be benchmarked simultaneously (e.g. Mago 1.7.0 through 1.10.0).
+
+PHPStan and Phan run twice: as shipped, and with their native acceleration extension. PHPStan + Turbo uses the Turbo binaries that `phpstan/phpstan` ships (the plain install has them removed); Phan + Helpers loads the `phan_helpers` extension that setup builds.
 
 ## Benchmark Types
 
@@ -36,8 +38,9 @@ Multiple versions of the same tool can be benchmarked simultaneously (e.g. Mago 
 
 ## Prerequisites
 
-- PHP 8.5+
+- PHP 8.5+, a release build with only the extensions the tools need: PHPStan never loads Turbo on a debug build, extra extensions slow every PHP tool down, and some break them (with `eio` loaded, Psalm's forked workers crash and Psalm hangs)
 - [Composer](https://getcomposer.org)
+- `phpize`, autoconf and a C compiler, to build the `phan_helpers` extension (without them, Phan + Helpers is skipped)
 - [just](https://github.com/casey/just) (optional, for development tasks)
 
 ## Usage
@@ -48,6 +51,9 @@ composer install
 
 # Setup: clone projects, install tools, process configs
 just setup
+
+# Or build native extensions for a PHP other than the one in PATH
+./src/main.php setup --php-binary /path/to/php
 
 # Run full benchmark
 just benchmark
@@ -70,8 +76,8 @@ open results/index.html
 | `--timeout N`       | 5       | Timeout per run in minutes                                              |
 | `--project NAME`    | all     | Filter by project: `psl`, `wordpress`, `magento`                        |
 | `--kind NAME`       | all     | Filter by tool kind: `formatter`, `linter`, `analyzer`, `guard`         |
-| `--tool NAME`       | all     | Filter by tool: `mago-fmt`, `phpstan`, `psalm`, `phan`, `deptrac`, etc. |
-| `--php-binary PATH` | current | PHP binary to use for PHP-based tools                                   |
+| `--tool NAME`       | all     | Filter by tool: `mago-fmt`, `pun-analyze`, `phpstan`, `phpstan-turbo`, `phan-helpers`, etc. |
+| `--php-binary PATH` | current | PHP binary to use for PHP-based tools (also accepted by `setup`, which builds `phan_helpers` for it) |
 | `--skip-stability`  | false   | Skip the CPU stability check                                            |
 
 ## Results
@@ -87,13 +93,13 @@ The dashboard is automatically deployed to GitHub Pages on every push to `main`.
 
 1. Add a case to the `Project` enum in `src/Configuration/Project.php` with repo URL and ref.
 2. Create config templates in `project-configurations/<slug>/` with `{{WORKSPACE}}` and `{{CACHE_DIR}}` placeholders:
-   - `mago.toml`, `phpstan.neon`, `psalm-v6.xml`, `phan.php`, `php-cs-fixer.php`, `phpcs.xml`, `deptrac.yaml`, `structarmed.php`
+   - `mago.toml`, `pun.toml`, `phpstan.neon`, `psalm-v7.xml`, `phan.php`, `php-cs-fixer.php`, `phpcs.xml`, `deptrac.yaml`, `structarmed.php`
 3. Run `./src/main.php setup`.
 
 ## Adding a New Tool Version
 
 1. Add an entry to the `PACKAGES` constant in `src/Setup/ToolInstaller.php`.
-2. Add version-specific config templates if needed (e.g. `psalm-v6.xml` for Psalm 6).
+2. Add version-specific config templates if needed (e.g. `psalm-v7.xml` for Psalm 7).
 3. Run `./src/main.php setup`.
 
 ## Adding a New Tool

@@ -86,7 +86,9 @@ final readonly class ResultsExporter
         /** @var array<string, array<string, list<array{tool: string, mean: float, stddev: float, min: float, max: float, memory_mb: null|float, relative: float, timed_out: bool}>>> $projects */
         $projects = [];
         foreach ($sections as $section) {
-            $projects[$section['project']][$section['category']] = Vec\map($section['entries'], static fn(array $e): array => [
+            $projects[$section['project']][$section['category']] = Vec\map($section['entries'], static fn(
+                array $e,
+            ): array => [
                 'tool' => $e['raw_tool'],
                 'mean' => $e['mean'],
                 'stddev' => $e['stddev'],

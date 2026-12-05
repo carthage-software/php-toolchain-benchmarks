@@ -29,17 +29,20 @@ final readonly class ToolInstaller
      * @var list<array{non-empty-string, non-empty-string, non-empty-string}>
      */
     private const array PACKAGES = [
-        ['mago',         'carthage-software/mago',    '1.65.0'],
-        ['mago',         'carthage-software/mago',    '1.56.0'],
-        ['mago',         'carthage-software/mago',    '1.55.0'],
-        ['pretty-php',   'lkrms/pretty-php',          '0.4.95'],
-        ['php-cs-fixer', 'php-cs-fixer/shim',         '3.95.27'],
-        ['phpcs',        'squizlabs/php_codesniffer', '4.0.4'],
-        ['phpstan',      'phpstan/phpstan',           '2.3.0'],
-        ['psalm',        'vimeo/psalm',               '6.19.1'],
-        ['phan',         'phan/phan',                 '6.0.7'],
-        ['deptrac',      'deptrac/deptrac',           '4.7.3'],
-        ['structarmed',  'boundwize/structarmed',     '0.22.24'],
+        ['mago',          'carthage-software/mago',    '1.65.0'],
+        ['mago',          'carthage-software/mago',    '1.56.0'],
+        ['mago',          'carthage-software/mago',    '1.55.0'],
+        ['pretty-php',    'lkrms/pretty-php',          '0.4.95'],
+        ['php-cs-fixer',  'php-cs-fixer/shim',         '3.95.27'],
+        ['phpcs',         'squizlabs/php_codesniffer', '4.0.4'],
+        ['pun',           'shipfastlabs/pun',          '0.4.7'],
+        ['phpstan',       'phpstan/phpstan',           '2.3.0'],
+        ['phpstan-turbo', 'phpstan/phpstan',           '2.3.0'],
+        ['psalm',         'vimeo/psalm',               '7.28.0'],
+        ['phan',          'phan/phan',                 '6.0.7'],
+        ['phan-helpers',  'phan/phan',                 '6.0.7'],
+        ['deptrac',       'deptrac/deptrac',           '4.7.3'],
+        ['structarmed',   'boundwize/structarmed',     '0.22.24'],
     ];
 
     /**
@@ -50,12 +53,14 @@ final readonly class ToolInstaller
     private const array ALLOWED_PLUGINS = [
         'mago' => ['carthage-software/mago'],
         'phpstan' => ['phpstan/extension-installer'],
+        'phpstan-turbo' => ['phpstan/extension-installer'],
     ];
 
     /**
      * @param non-empty-string $rootDir
+     * @param non-empty-string $phpBinary The PHP that runs the benchmarks; native extensions are built for it.
      */
-    public static function install(string $rootDir): bool
+    public static function install(string $rootDir, string $phpBinary): bool
     {
         Output::section('Installing isolated tool packages');
 
@@ -63,8 +68,7 @@ final readonly class ToolInstaller
         Filesystem\create_directory($toolsDir);
 
         foreach (self::PACKAGES as [$name, $package, $version]) {
-            $slug = Str\format('%s-%s', $name, $version);
-            if (!self::installPackage($toolsDir, $name, $slug, $package, $version)) {
+            if (!self::installPackage($toolsDir, $name, $package, $version, $phpBinary)) {
                 return false;
             }
         }
@@ -115,14 +119,18 @@ final readonly class ToolInstaller
         return Vec\filter(Tool::cases(), static fn(Tool $t): bool => $t->getPackageName() === $packageName);
     }
 
+    /**
+     * @param non-empty-string $toolsDir
+     * @param non-empty-string $phpBinary
+     */
     private static function installPackage(
         string $toolsDir,
         string $name,
-        string $slug,
         string $package,
         string $version,
+        string $phpBinary,
     ): bool {
-        $toolDir = Str\format('%s/%s', $toolsDir, $slug);
+        $toolDir = Str\format('%s/%s-%s', $toolsDir, $name, $version);
         Filesystem\create_directory($toolDir);
 
         $allowPlugins = [];
@@ -151,33 +159,27 @@ final readonly class ToolInstaller
         try {
             Output::withSpinner(
                 Str\format('Installing %s', $label),
-                static function () use ($toolDir, $name, $version): void {
+                static function () use ($toolDir, $name, $version, $phpBinary): void {
                     $args = ['install', '--no-interaction'];
-                    if ($name === 'phan') {
+                    if ($name === 'phan' || $name === 'phan-helpers') {
                         $args[] = '--ignore-platform-req=ext-tokenizer';
                     }
 
                     Shell\execute('composer', $args, $toolDir);
 
-                    if ($name !== 'mago') {
-                        return;
-                    }
-
-                    if (version_compare($version, '1.10.0', '>=')) {
-                        Shell\execute($toolDir . '/vendor/bin/mago', ['--version'], $toolDir);
-
-                        return;
-                    }
-
-                    Shell\execute('composer', ['mago:install-binary', '--no-interaction'], $toolDir);
+                    PostInstall::run($name, $version, $toolDir, $phpBinary);
                 },
                 '  ',
             );
-
-            return true;
         } catch (Shell\Exception\FailedExecutionException $e) {
             Output::error(Str\format('Failed to install %s: %s', $label, $e->getErrorOutput()));
             return false;
         }
+
+        if ($name === 'phan-helpers') {
+            PostInstall::buildPhanHelpers($toolDir, $phpBinary);
+        }
+
+        return true;
     }
 }

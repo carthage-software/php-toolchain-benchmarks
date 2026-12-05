@@ -19,8 +19,9 @@ final readonly class Setup
      * Run the full setup: check prerequisites, install deps, clone projects, process configs.
      *
      * @param non-empty-string $rootDir
+     * @param non-empty-string $phpBinary The PHP that runs the benchmarks; native extensions are built for it.
      */
-    public static function run(string $rootDir): int
+    public static function run(string $rootDir, string $phpBinary): int
     {
         $workspaceDir = $rootDir . '/workspace';
         $cacheDir = $rootDir . '/cache';
@@ -35,7 +36,7 @@ final readonly class Setup
             return 1;
         }
 
-        if (!ToolInstaller::install($rootDir)) {
+        if (!ToolInstaller::install($rootDir, $phpBinary)) {
             return 1;
         }
 

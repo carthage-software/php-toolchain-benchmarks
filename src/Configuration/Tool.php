@@ -10,7 +10,8 @@ use Psl\Str;
  * Each case represents a benchmarkable tool.
  *
  * Mago appears four times (fmt/lint/analyze/guard) because each is a different benchmark target,
- * even though they share the same binary and package.
+ * even though they share the same binary and package. PHPStan and Phan appear twice: once as
+ * shipped, once with their native acceleration extension.
  */
 enum Tool: string
 {
@@ -25,9 +26,12 @@ enum Tool: string
 
     // Analyzers
     case MagoAnalyze = 'mago-analyze';
+    case PunAnalyze = 'pun-analyze';
     case PhpStan = 'phpstan';
+    case PhpStanTurbo = 'phpstan-turbo';
     case Psalm = 'psalm';
     case Phan = 'phan';
+    case PhanHelpers = 'phan-helpers';
 
     // Architecture guards
     case MagoGuard = 'mago-guard';
@@ -39,7 +43,14 @@ enum Tool: string
         return match ($this) {
             self::MagoFmt, self::PrettyPhp => ToolKind::Formatter,
             self::MagoLint, self::PhpCsFixer, self::Phpcs => ToolKind::Linter,
-            self::MagoAnalyze, self::PhpStan, self::Psalm, self::Phan => ToolKind::Analyzer,
+            self::MagoAnalyze,
+            self::PunAnalyze,
+            self::PhpStan,
+            self::PhpStanTurbo,
+            self::Psalm,
+            self::Phan,
+            self::PhanHelpers,
+                => ToolKind::Analyzer,
             self::MagoGuard, self::Deptrac, self::StructArmed => ToolKind::Guard,
         };
     }
@@ -56,9 +67,12 @@ enum Tool: string
             self::PrettyPhp => 'pretty-php',
             self::PhpCsFixer => 'php-cs-fixer',
             self::Phpcs => 'phpcs',
+            self::PunAnalyze => 'pun',
             self::PhpStan => 'phpstan',
+            self::PhpStanTurbo => 'phpstan-turbo',
             self::Psalm => 'psalm',
             self::Phan => 'phan',
+            self::PhanHelpers => 'phan-helpers',
             self::Deptrac => 'deptrac',
             self::StructArmed => 'structarmed',
         };
@@ -76,9 +90,10 @@ enum Tool: string
             self::PrettyPhp => 'lkrms/pretty-php',
             self::PhpCsFixer => 'php-cs-fixer/shim',
             self::Phpcs => 'squizlabs/php_codesniffer',
-            self::PhpStan => 'phpstan/phpstan',
+            self::PunAnalyze => 'shipfastlabs/pun',
+            self::PhpStan, self::PhpStanTurbo => 'phpstan/phpstan',
             self::Psalm => 'vimeo/psalm',
-            self::Phan => 'phan/phan',
+            self::Phan, self::PhanHelpers => 'phan/phan',
             self::Deptrac => 'deptrac/deptrac',
             self::StructArmed => 'boundwize/structarmed',
         };
@@ -98,9 +113,12 @@ enum Tool: string
             self::PhpCsFixer => 'PHP-CS-Fixer',
             self::Phpcs => 'PHPCS',
             self::MagoAnalyze => 'Mago',
+            self::PunAnalyze => 'Pun',
             self::PhpStan => 'PHPStan',
+            self::PhpStanTurbo => 'PHPStan + Turbo',
             self::Psalm => 'Psalm',
             self::Phan => 'Phan',
+            self::PhanHelpers => 'Phan + Helpers',
             self::MagoGuard => 'Mago Guard',
             self::Deptrac => 'Deptrac',
             self::StructArmed => 'StructArmed',
@@ -108,11 +126,11 @@ enum Tool: string
     }
 
     /**
-     * Whether this tool is a native binary (Mago) — no PHP or opcache needed.
+     * Whether this tool is a native binary (Mago, Pun) — no PHP or opcache needed.
      */
     public function isNative(): bool
     {
-        return $this->getPackageName() === 'mago';
+        return $this->getPackageName() === 'mago' || $this === self::PunAnalyze;
     }
 
     /**
@@ -121,7 +139,14 @@ enum Tool: string
     public function supportsCaching(): bool
     {
         return match ($this) {
-            self::PhpStan, self::Psalm, self::Phan, self::Deptrac, self::StructArmed => true,
+            self::PhpStan,
+            self::PhpStanTurbo,
+            self::Psalm,
+            self::Phan,
+            self::PhanHelpers,
+            self::Deptrac,
+            self::StructArmed,
+                => true,
             default => false,
         };
     }
@@ -142,9 +167,10 @@ enum Tool: string
             self::PrettyPhp => null,
             self::PhpCsFixer => 'php-cs-fixer.php',
             self::Phpcs => 'phpcs.xml',
-            self::PhpStan => 'phpstan.neon',
+            self::PunAnalyze => 'pun.toml',
+            self::PhpStan, self::PhpStanTurbo => 'phpstan.neon',
             self::Psalm => Str\format('psalm-v%s.xml', Str\before($version, '.') ?? $version),
-            self::Phan => 'phan.php',
+            self::Phan, self::PhanHelpers => 'phan.php',
             self::Deptrac => 'deptrac.yaml',
             self::StructArmed => 'structarmed.php',
         };

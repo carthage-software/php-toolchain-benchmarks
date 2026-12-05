@@ -37,12 +37,52 @@ final readonly class ToolPaths
      */
     public function toolBin(ToolInstance $instance): string
     {
-        return Str\format(
-            '%s/tools/%s/vendor/bin/%s',
-            $this->rootDir,
-            $instance->installSlug,
-            $instance->tool->getPackageName(),
-        );
+        return Str\format('%s/tools/%s/vendor/bin/%s', $this->rootDir, $instance->installSlug, match ($instance->tool) {
+            Tool::PhpStanTurbo => 'phpstan',
+            Tool::PhanHelpers => 'phan',
+            default => $instance->tool->getPackageName(),
+        });
+    }
+
+    /**
+     * The native binary of a Mago or Pun install.
+     *
+     * @return non-empty-string
+     */
+    public function nativeBinaryFor(ToolInstance $instance): string
+    {
+        if ($instance->tool->getPackageName() === 'pun') {
+            return $this->punBinaryFor($instance->installSlug);
+        }
+
+        return $this->magoBinaryFor($instance->installSlug);
+    }
+
+    /**
+     * Resolve the native pun binary that the Composer shim downloads next to itself.
+     *
+     * @param non-empty-string $installSlug e.g. "pun-0.4.7"
+     *
+     * @return non-empty-string
+     */
+    public function punBinaryFor(string $installSlug): string
+    {
+        $version = Str\after($installSlug, 'pun-') ?? $installSlug;
+
+        // TODO(azjezz): hardcoded platform, improve this later.
+        return Str\format('%s/tools/%s/vendor/bin/pun-%s-aarch64-apple-darwin', $this->rootDir, $installSlug, $version);
+    }
+
+    /**
+     * The phan_helpers extension built for a Phan install.
+     *
+     * @param non-empty-string $installSlug e.g. "phan-helpers-6.0.7"
+     *
+     * @return non-empty-string
+     */
+    public function phanHelpersExtensionFor(string $installSlug): string
+    {
+        return Str\format('%s/tools/%s/ext/phan_helpers.so', $this->rootDir, $installSlug);
     }
 
     /**
