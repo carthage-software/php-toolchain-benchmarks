@@ -27,16 +27,18 @@ enum ToolKind: string
     /**
      * Returns the benchmark categories for this tool kind.
      *
-     * Analyzers and architecture guards are measured cold (caches cleared) and hot (caches warmed).
+     * Analyzers and architecture guards are measured cold (caches cleared) and hot (caches warmed),
+     * each in categories of their own so the two kinds are never ranked against each other.
      *
-     * @return list<non-empty-string>
+     * @return non-empty-list<non-empty-string>
      */
     public function getCategories(): array
     {
         return match ($this) {
             self::Formatter => ['Formatter'],
             self::Linter => ['Linter'],
-            self::Analyzer, self::Guard => ['Cold', 'Hot'],
+            self::Analyzer => ['Cold', 'Hot'],
+            self::Guard => ['Guard Cold', 'Guard Hot'],
         };
     }
 }

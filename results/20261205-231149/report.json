@@ -1,0 +1,963 @@
+{
+    "generated": "2026-12-06 05:20:25",
+    "kinds": {
+        "Formatters": [
+            "Formatter"
+        ],
+        "Linters": [
+            "Linter"
+        ],
+        "Analyzers": [
+            "Cold",
+            "Hot"
+        ],
+        "Architecture Guards": [
+            "Guard Cold",
+            "Guard Hot"
+        ]
+    },
+    "projects": {
+        "psl": {
+            "Formatter": [
+                {
+                    "tool": "Mago Fmt 1.55.0",
+                    "mean": 0.060901929,
+                    "stddev": 0.016839906,
+                    "min": 0.051805625,
+                    "max": 0.111192083,
+                    "memory_mb": 85.8,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago Fmt 1.65.0",
+                    "mean": 0.061315316,
+                    "stddev": 0.016885545,
+                    "min": 0.052674834,
+                    "max": 0.111835542,
+                    "memory_mb": 65.1,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago Fmt 1.56.0",
+                    "mean": 0.061539183,
+                    "stddev": 0.016599918,
+                    "min": 0.054118833,
+                    "max": 0.111301083,
+                    "memory_mb": 89.6,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Pretty PHP 0.4.95",
+                    "mean": 1.624153916,
+                    "stddev": 0.013837112,
+                    "min": 1.606340459,
+                    "max": 1.659374417,
+                    "memory_mb": 61.4,
+                    "relative": 26.7,
+                    "timed_out": false
+                }
+            ],
+            "Linter": [
+                {
+                    "tool": "Mago Lint 1.56.0",
+                    "mean": 0.055715837,
+                    "stddev": 0.000912371,
+                    "min": 0.054099,
+                    "max": 0.056647083,
+                    "memory_mb": 53.0,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago Lint 1.55.0",
+                    "mean": 0.055958433,
+                    "stddev": 0.00083307,
+                    "min": 0.054152,
+                    "max": 0.056640875,
+                    "memory_mb": 53.3,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago Lint 1.65.0",
+                    "mean": 0.056357146,
+                    "stddev": 0.000169898,
+                    "min": 0.055902667,
+                    "max": 0.056570834,
+                    "memory_mb": 53.3,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "PHPCS 4.0.4",
+                    "mean": 2.312375133,
+                    "stddev": 0.022983762,
+                    "min": 2.286711625,
+                    "max": 2.3676087089999998,
+                    "memory_mb": 57.4,
+                    "relative": 41.5,
+                    "timed_out": false
+                },
+                {
+                    "tool": "PHP-CS-Fixer 3.95.27",
+                    "mean": 2.94164082,
+                    "stddev": 0.045887803,
+                    "min": 2.905194833,
+                    "max": 3.070640083,
+                    "memory_mb": 513.5,
+                    "relative": 52.8,
+                    "timed_out": false
+                }
+            ],
+            "Cold": [
+                {
+                    "tool": "Mago 1.65.0",
+                    "mean": 0.150829733,
+                    "stddev": 0.02001054,
+                    "min": 0.11012175,
+                    "max": 0.164039292,
+                    "memory_mb": 252.6,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago 1.55.0",
+                    "mean": 0.163641895,
+                    "stddev": 0.001410318,
+                    "min": 0.162224625,
+                    "max": 0.166378125,
+                    "memory_mb": 273.1,
+                    "relative": 1.1,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago 1.56.0",
+                    "mean": 0.163816533,
+                    "stddev": 0.001489246,
+                    "min": 0.160434458,
+                    "max": 0.166691791,
+                    "memory_mb": 287.1,
+                    "relative": 1.1,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Pun 0.4.7",
+                    "mean": 0.485215629,
+                    "stddev": 0.037076116,
+                    "min": 0.435636958,
+                    "max": 0.548577459,
+                    "memory_mb": 373.0,
+                    "relative": 3.2,
+                    "timed_out": false
+                },
+                {
+                    "tool": "PHPStan + Turbo 2.3.0",
+                    "mean": 2.752276995,
+                    "stddev": 0.011806543,
+                    "min": 2.73513225,
+                    "max": 2.771609334,
+                    "memory_mb": 1693.9,
+                    "relative": 18.2,
+                    "timed_out": false
+                },
+                {
+                    "tool": "PHPStan 2.3.0",
+                    "mean": 4.866734254,
+                    "stddev": 0.043707557,
+                    "min": 4.814675291,
+                    "max": 4.944041167,
+                    "memory_mb": 1985.4,
+                    "relative": 32.3,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Psalm 7.28.0",
+                    "mean": 5.31107385,
+                    "stddev": 0.086499471,
+                    "min": 5.252541459,
+                    "max": 5.554745125,
+                    "memory_mb": 2299.5,
+                    "relative": 35.2,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Phan + Helpers 6.0.7",
+                    "mean": 9.999666883,
+                    "stddev": 0.051548965,
+                    "min": 9.911567125,
+                    "max": 10.094059666,
+                    "memory_mb": 6577.8,
+                    "relative": 66.3,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Phan 6.0.7",
+                    "mean": 10.006170821,
+                    "stddev": 0.053577529,
+                    "min": 9.890509084,
+                    "max": 10.08930975,
+                    "memory_mb": 6155.6,
+                    "relative": 66.3,
+                    "timed_out": false
+                }
+            ],
+            "Hot": [
+                {
+                    "tool": "PHPStan 2.3.0",
+                    "mean": 0.938684825,
+                    "stddev": 0.02441074,
+                    "min": 0.909270958,
+                    "max": 1.003638792,
+                    "memory_mb": 110.8,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "PHPStan + Turbo 2.3.0",
+                    "mean": 0.940452975,
+                    "stddev": 0.025358162,
+                    "min": 0.9092835,
+                    "max": 0.999929917,
+                    "memory_mb": 120.5,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Psalm 7.28.0",
+                    "mean": 4.091697745,
+                    "stddev": 0.052329342,
+                    "min": 4.005848958,
+                    "max": 4.157033,
+                    "memory_mb": 2587.0,
+                    "relative": 4.4,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Phan + Helpers 6.0.7",
+                    "mean": 5.421765958,
+                    "stddev": 0.014940355,
+                    "min": 5.391851542,
+                    "max": 5.448804708,
+                    "memory_mb": 9023.4,
+                    "relative": 5.8,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Phan 6.0.7",
+                    "mean": 5.517953487,
+                    "stddev": 0.077098995,
+                    "min": 5.443891625,
+                    "max": 5.669088708,
+                    "memory_mb": 8855.5,
+                    "relative": 5.9,
+                    "timed_out": false
+                }
+            ],
+            "Guard Cold": [
+                {
+                    "tool": "Mago Guard 1.65.0",
+                    "mean": 0.056868662,
+                    "stddev": 0.003701288,
+                    "min": 0.051766084,
+                    "max": 0.061087,
+                    "memory_mb": 35.4,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago Guard 1.56.0",
+                    "mean": 0.115126424,
+                    "stddev": 0.006167886,
+                    "min": 0.103391125,
+                    "max": 0.122302792,
+                    "memory_mb": 110.7,
+                    "relative": 2.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago Guard 1.55.0",
+                    "mean": 0.115625833,
+                    "stddev": 0.005900036,
+                    "min": 0.103906291,
+                    "max": 0.122807875,
+                    "memory_mb": 108.6,
+                    "relative": 2.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "StructArmed 0.22.24",
+                    "mean": 0.220834946,
+                    "stddev": 0.021341122,
+                    "min": 0.178958417,
+                    "max": 0.2382685,
+                    "memory_mb": 115.1,
+                    "relative": 3.9,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Deptrac 4.7.3",
+                    "mean": 1.36571667,
+                    "stddev": 0.105808263,
+                    "min": 1.296657666,
+                    "max": 1.674775125,
+                    "memory_mb": 121.9,
+                    "relative": 24.0,
+                    "timed_out": false
+                }
+            ],
+            "Guard Hot": [
+                {
+                    "tool": "StructArmed 0.22.24",
+                    "mean": 0.160495187,
+                    "stddev": 0.026466985,
+                    "min": 0.119561375,
+                    "max": 0.181685834,
+                    "memory_mb": 30.7,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Deptrac 4.7.3",
+                    "mean": 0.670851983,
+                    "stddev": 0.073519182,
+                    "min": 0.625092208,
+                    "max": 0.889554708,
+                    "memory_mb": 109.1,
+                    "relative": 4.2,
+                    "timed_out": false
+                }
+            ]
+        },
+        "wordpress": {
+            "Formatter": [
+                {
+                    "tool": "Mago Fmt 1.65.0",
+                    "mean": 0.23545792,
+                    "stddev": 0.01961427,
+                    "min": 0.220761958,
+                    "max": 0.291510958,
+                    "memory_mb": 469.7,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago Fmt 1.55.0",
+                    "mean": 0.359098187,
+                    "stddev": 0.022334203,
+                    "min": 0.338536542,
+                    "max": 0.393146625,
+                    "memory_mb": 574.4,
+                    "relative": 1.5,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago Fmt 1.56.0",
+                    "mean": 0.382794979,
+                    "stddev": 0.026922897,
+                    "min": 0.341018708,
+                    "max": 0.426329167,
+                    "memory_mb": 607.6,
+                    "relative": 1.6,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Pretty PHP 0.4.95",
+                    "mean": 35.495516016,
+                    "stddev": 1.376954419,
+                    "min": 34.449278083,
+                    "max": 38.167668333,
+                    "memory_mb": 164.9,
+                    "relative": 150.8,
+                    "timed_out": false
+                }
+            ],
+            "Linter": [
+                {
+                    "tool": "Mago Lint 1.65.0",
+                    "mean": 0.31273602,
+                    "stddev": 0.022842829,
+                    "min": 0.289718834,
+                    "max": 0.347724,
+                    "memory_mb": 433.6,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago Lint 1.56.0",
+                    "mean": 0.361620016,
+                    "stddev": 0.015334239,
+                    "min": 0.345775791,
+                    "max": 0.392866417,
+                    "memory_mb": 428.6,
+                    "relative": 1.2,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago Lint 1.55.0",
+                    "mean": 0.368940704,
+                    "stddev": 0.025513252,
+                    "min": 0.342506333,
+                    "max": 0.43444125,
+                    "memory_mb": 457.3,
+                    "relative": 1.2,
+                    "timed_out": false
+                },
+                {
+                    "tool": "PHP-CS-Fixer 3.95.27",
+                    "mean": 38.603663491,
+                    "stddev": 0.367548665,
+                    "min": 37.532875667,
+                    "max": 38.924002125,
+                    "memory_mb": 742.2,
+                    "relative": 123.4,
+                    "timed_out": false
+                },
+                {
+                    "tool": "PHPCS 4.0.4",
+                    "mean": 49.890261358,
+                    "stddev": 0.265880256,
+                    "min": 49.528425125,
+                    "max": 50.533794,
+                    "memory_mb": 1888.6,
+                    "relative": 159.5,
+                    "timed_out": false
+                }
+            ],
+            "Cold": [
+                {
+                    "tool": "Mago 1.65.0",
+                    "mean": 0.78684787,
+                    "stddev": 0.018177597,
+                    "min": 0.74950425,
+                    "max": 0.808731833,
+                    "memory_mb": 679.9,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago 1.56.0",
+                    "mean": 0.812657712,
+                    "stddev": 0.018068711,
+                    "min": 0.777115958,
+                    "max": 0.837184292,
+                    "memory_mb": 822.9,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago 1.55.0",
+                    "mean": 0.817031029,
+                    "stddev": 0.01599854,
+                    "min": 0.802990917,
+                    "max": 0.849145625,
+                    "memory_mb": 820.0,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Pun 0.4.7",
+                    "mean": 8.817014029,
+                    "stddev": 0.445330777,
+                    "min": 8.277194125,
+                    "max": 9.932451708,
+                    "memory_mb": 1339.7,
+                    "relative": 11.2,
+                    "timed_out": false
+                },
+                {
+                    "tool": "PHPStan + Turbo 2.3.0",
+                    "mean": 19.719093087,
+                    "stddev": 0.150708059,
+                    "min": 19.55292875,
+                    "max": 20.03796075,
+                    "memory_mb": 5604.8,
+                    "relative": 25.1,
+                    "timed_out": false
+                },
+                {
+                    "tool": "PHPStan 2.3.0",
+                    "mean": 47.856495,
+                    "stddev": 0.139075257,
+                    "min": 47.629817292,
+                    "max": 48.086046292,
+                    "memory_mb": 5716.4,
+                    "relative": 60.8,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Psalm 7.28.0",
+                    "mean": 63.073344946,
+                    "stddev": 0.198834361,
+                    "min": 62.84124325,
+                    "max": 63.567938875,
+                    "memory_mb": 12069.6,
+                    "relative": 80.2,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Phan + Helpers 6.0.7",
+                    "mean": 95.1821671,
+                    "stddev": 0.277282159,
+                    "min": 94.73515575,
+                    "max": 95.814392375,
+                    "memory_mb": 20703.7,
+                    "relative": 121.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Phan 6.0.7",
+                    "mean": 96.420760679,
+                    "stddev": 0.298960896,
+                    "min": 95.974172917,
+                    "max": 97.156638541,
+                    "memory_mb": 19884.2,
+                    "relative": 122.5,
+                    "timed_out": false
+                }
+            ],
+            "Hot": [
+                {
+                    "tool": "PHPStan + Turbo 2.3.0",
+                    "mean": 1.789863529,
+                    "stddev": 0.252295877,
+                    "min": 1.6870021670000002,
+                    "max": 2.545042709,
+                    "memory_mb": 426.4,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "PHPStan 2.3.0",
+                    "mean": 1.825479504,
+                    "stddev": 0.224236614,
+                    "min": 1.7153524999999998,
+                    "max": 2.495482167,
+                    "memory_mb": 415.3,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Psalm 7.28.0",
+                    "mean": 63.232044212,
+                    "stddev": 0.704170818,
+                    "min": 62.4406485,
+                    "max": 65.1376835,
+                    "memory_mb": 14179.9,
+                    "relative": 35.3,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Phan + Helpers 6.0.7",
+                    "mean": 83.381511391,
+                    "stddev": 0.212352715,
+                    "min": 83.013382791,
+                    "max": 83.646828375,
+                    "memory_mb": 22999.5,
+                    "relative": 46.6,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Phan 6.0.7",
+                    "mean": 84.26310485,
+                    "stddev": 0.480000366,
+                    "min": 83.662022375,
+                    "max": 85.072106375,
+                    "memory_mb": 22059.8,
+                    "relative": 47.1,
+                    "timed_out": false
+                }
+            ],
+            "Guard Cold": [
+                {
+                    "tool": "Mago Guard 1.65.0",
+                    "mean": 0.117047391,
+                    "stddev": 0.003553522,
+                    "min": 0.111514333,
+                    "max": 0.121612125,
+                    "memory_mb": 287.5,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago Guard 1.55.0",
+                    "mean": 0.168472379,
+                    "stddev": 0.003466584,
+                    "min": 0.163597584,
+                    "max": 0.172608958,
+                    "memory_mb": 287.5,
+                    "relative": 1.4,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago Guard 1.56.0",
+                    "mean": 0.174261779,
+                    "stddev": 0.006664053,
+                    "min": 0.164596125,
+                    "max": 0.188244125,
+                    "memory_mb": 292.1,
+                    "relative": 1.5,
+                    "timed_out": false
+                },
+                {
+                    "tool": "StructArmed 0.22.24",
+                    "mean": 1.063303487,
+                    "stddev": 0.018788198,
+                    "min": 1.030872833,
+                    "max": 1.086912417,
+                    "memory_mb": 354.8,
+                    "relative": 9.1,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Deptrac 4.7.3",
+                    "mean": 14.320809254,
+                    "stddev": 0.074460826,
+                    "min": 14.240825166,
+                    "max": 14.517790708,
+                    "memory_mb": 390.4,
+                    "relative": 122.4,
+                    "timed_out": false
+                }
+            ],
+            "Guard Hot": [
+                {
+                    "tool": "StructArmed 0.22.24",
+                    "mean": 0.233510416,
+                    "stddev": 0.006633615,
+                    "min": 0.219102334,
+                    "max": 0.239538625,
+                    "memory_mb": 33.8,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Deptrac 4.7.3",
+                    "mean": 4.736942587,
+                    "stddev": 0.020278634,
+                    "min": 4.700549166,
+                    "max": 4.774178667,
+                    "memory_mb": 711.3,
+                    "relative": 20.3,
+                    "timed_out": false
+                }
+            ]
+        },
+        "magento": {
+            "Formatter": [
+                {
+                    "tool": "Mago Fmt 1.65.0",
+                    "mean": 0.552139129,
+                    "stddev": 0.053984804,
+                    "min": 0.508569542,
+                    "max": 0.705142541,
+                    "memory_mb": 441.7,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago Fmt 1.56.0",
+                    "mean": 0.749199845,
+                    "stddev": 0.021029199,
+                    "min": 0.716510833,
+                    "max": 0.790354,
+                    "memory_mb": 507.9,
+                    "relative": 1.4,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago Fmt 1.55.0",
+                    "mean": 0.752533233,
+                    "stddev": 0.011677514,
+                    "min": 0.729127625,
+                    "max": 0.765435958,
+                    "memory_mb": 521.5,
+                    "relative": 1.4,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Pretty PHP 0.4.95",
+                    "mean": 58.927731104,
+                    "stddev": 0.24604387,
+                    "min": 58.712569209,
+                    "max": 59.530524625,
+                    "memory_mb": 118.6,
+                    "relative": 106.7,
+                    "timed_out": false
+                }
+            ],
+            "Linter": [
+                {
+                    "tool": "Mago Lint 1.65.0",
+                    "mean": 0.516297674,
+                    "stddev": 0.01026645,
+                    "min": 0.501083208,
+                    "max": 0.534207875,
+                    "memory_mb": 281.6,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago Lint 1.56.0",
+                    "mean": 0.522610103,
+                    "stddev": 0.009592189,
+                    "min": 0.513170791,
+                    "max": 0.544707083,
+                    "memory_mb": 320.1,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago Lint 1.55.0",
+                    "mean": 0.525994891,
+                    "stddev": 0.020554703,
+                    "min": 0.504930708,
+                    "max": 0.571768,
+                    "memory_mb": 309.9,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "PHPCS 4.0.4",
+                    "mean": 77.21534597,
+                    "stddev": 0.377381842,
+                    "min": 77.017833333,
+                    "max": 78.3333955,
+                    "memory_mb": 449.1,
+                    "relative": 149.6,
+                    "timed_out": false
+                },
+                {
+                    "tool": "PHP-CS-Fixer 3.95.27",
+                    "mean": 83.41842765,
+                    "stddev": 0.367934297,
+                    "min": 82.357002084,
+                    "max": 83.67167775,
+                    "memory_mb": 769.9,
+                    "relative": 161.6,
+                    "timed_out": false
+                }
+            ],
+            "Cold": [
+                {
+                    "tool": "Mago 1.65.0",
+                    "mean": 1.6075925450000002,
+                    "stddev": 0.065262891,
+                    "min": 1.5623977500000001,
+                    "max": 1.799636333,
+                    "memory_mb": 2357.8,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago 1.56.0",
+                    "mean": 1.8529575,
+                    "stddev": 0.018416401,
+                    "min": 1.8285018750000002,
+                    "max": 1.879893333,
+                    "memory_mb": 2668.3,
+                    "relative": 1.2,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago 1.55.0",
+                    "mean": 1.906387775,
+                    "stddev": 0.022223615,
+                    "min": 1.87431025,
+                    "max": 1.951982708,
+                    "memory_mb": 2866.7,
+                    "relative": 1.2,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Pun 0.4.7",
+                    "mean": 18.502929437,
+                    "stddev": 0.207131215,
+                    "min": 18.244617166,
+                    "max": 18.904793541,
+                    "memory_mb": 3808.9,
+                    "relative": 11.5,
+                    "timed_out": false
+                },
+                {
+                    "tool": "PHPStan + Turbo 2.3.0",
+                    "mean": 39.309327087,
+                    "stddev": 0.215488986,
+                    "min": 39.030588667,
+                    "max": 39.777270834,
+                    "memory_mb": 7992.0,
+                    "relative": 24.5,
+                    "timed_out": false
+                },
+                {
+                    "tool": "PHPStan 2.3.0",
+                    "mean": 75.969429925,
+                    "stddev": 0.261891234,
+                    "min": 75.567303042,
+                    "max": 76.44485675,
+                    "memory_mb": 6723.8,
+                    "relative": 47.3,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Psalm 7.28.0",
+                    "mean": 215.551320366,
+                    "stddev": 2.01382124,
+                    "min": 213.2512085,
+                    "max": 218.782949166,
+                    "memory_mb": 30023.7,
+                    "relative": 134.1,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Phan 6.0.7",
+                    "mean": 0.0,
+                    "stddev": 0.0,
+                    "min": 0.0,
+                    "max": 0.0,
+                    "memory_mb": null,
+                    "relative": 1.0,
+                    "timed_out": true
+                },
+                {
+                    "tool": "Phan + Helpers 6.0.7",
+                    "mean": 0.0,
+                    "stddev": 0.0,
+                    "min": 0.0,
+                    "max": 0.0,
+                    "memory_mb": null,
+                    "relative": 1.0,
+                    "timed_out": true
+                }
+            ],
+            "Hot": [
+                {
+                    "tool": "PHPStan + Turbo 2.3.0",
+                    "mean": 5.692289479,
+                    "stddev": 1.175491022,
+                    "min": 5.242776333,
+                    "max": 9.217868333,
+                    "memory_mb": 1618.6,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "PHPStan 2.3.0",
+                    "mean": 5.941468262,
+                    "stddev": 1.349044825,
+                    "min": 5.448756583,
+                    "max": 9.987466625,
+                    "memory_mb": 1607.8,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Psalm 7.28.0",
+                    "mean": 195.168006929,
+                    "stddev": 5.314309044,
+                    "min": 190.978584959,
+                    "max": 210.002848583,
+                    "memory_mb": 28405.8,
+                    "relative": 34.3,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Phan 6.0.7",
+                    "mean": 0.0,
+                    "stddev": 0.0,
+                    "min": 0.0,
+                    "max": 0.0,
+                    "memory_mb": null,
+                    "relative": 1.0,
+                    "timed_out": true
+                },
+                {
+                    "tool": "Phan + Helpers 6.0.7",
+                    "mean": 0.0,
+                    "stddev": 0.0,
+                    "min": 0.0,
+                    "max": 0.0,
+                    "memory_mb": null,
+                    "relative": 1.0,
+                    "timed_out": true
+                }
+            ],
+            "Guard Cold": [
+                {
+                    "tool": "Mago Guard 1.55.0",
+                    "mean": 0.655232037,
+                    "stddev": 0.039936191,
+                    "min": 0.625410416,
+                    "max": 0.759599417,
+                    "memory_mb": 550.2,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago Guard 1.56.0",
+                    "mean": 0.880122516,
+                    "stddev": 0.700487464,
+                    "min": 0.62869525,
+                    "max": 2.981101792,
+                    "memory_mb": 549.7,
+                    "relative": 1.3,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Mago Guard 1.65.0",
+                    "mean": 1.2376878,
+                    "stddev": 2.718634197,
+                    "min": 0.299250083,
+                    "max": 9.393439792,
+                    "memory_mb": 142.6,
+                    "relative": 1.9,
+                    "timed_out": false
+                },
+                {
+                    "tool": "StructArmed 0.22.24",
+                    "mean": 2.52831672,
+                    "stddev": 0.018289655,
+                    "min": 2.4983695,
+                    "max": 2.563102667,
+                    "memory_mb": 361.2,
+                    "relative": 3.9,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Deptrac 4.7.3",
+                    "mean": 43.499190383,
+                    "stddev": 16.415237591,
+                    "min": 30.06125225,
+                    "max": 71.242930791,
+                    "memory_mb": 1037.8,
+                    "relative": 66.4,
+                    "timed_out": false
+                }
+            ],
+            "Guard Hot": [
+                {
+                    "tool": "StructArmed 0.22.24",
+                    "mean": 1.179203337,
+                    "stddev": 0.01612576,
+                    "min": 1.15743275,
+                    "max": 1.216419542,
+                    "memory_mb": 46.5,
+                    "relative": 1.0,
+                    "timed_out": false
+                },
+                {
+                    "tool": "Deptrac 4.7.3",
+                    "mean": 12.148944912,
+                    "stddev": 0.064431601,
+                    "min": 12.083990875,
+                    "max": 12.289018833,
+                    "memory_mb": 1848.5,
+                    "relative": 10.3,
+                    "timed_out": false
+                }
+            ]
+        }
+    }
+}

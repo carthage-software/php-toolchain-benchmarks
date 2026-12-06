@@ -48,8 +48,10 @@ final readonly class Runner
      * Run the uncached benchmark for analyzers and architecture guards.
      *
      * Clears cache before each run via prepare command.
+     *
+     * @param non-empty-string $category
      */
-    public function runUncached(RunContext $ctx): void
+    public function runUncached(RunContext $ctx, string $category): void
     {
         foreach ($ctx->tools as $tool) {
             $cacheDir = $ctx->project->toolCacheDir($tool);
@@ -72,7 +74,7 @@ final readonly class Runner
                 Output::warn(Str\format('Skipped %s: %s', $tool->getDisplayName(), $result->reason));
             }
 
-            $this->handleResult($result, $ctx, 'Cold', $tool);
+            $this->handleResult($result, $ctx, $category, $tool);
         }
     }
 
@@ -80,8 +82,10 @@ final readonly class Runner
      * Run the cached benchmark (only tools that support caching).
      *
      * Warms caches first, then benchmarks.
+     *
+     * @param non-empty-string $category
      */
-    public function runCached(RunContext $ctx): void
+    public function runCached(RunContext $ctx, string $category): void
     {
         $cachingTools = Vec\filter($ctx->tools, static fn(ToolInstance $t): bool => $t->supportsCaching());
         if ($cachingTools === []) {
@@ -110,8 +114,8 @@ final readonly class Runner
                 $ctx->project->configDir($tool),
             );
 
-            $result = $this->profileTool('Hot', $tool, $command);
-            $this->handleResult($result, $ctx, 'Hot', $tool);
+            $result = $this->profileTool($category, $tool, $command);
+            $this->handleResult($result, $ctx, $category, $tool);
         }
     }
 

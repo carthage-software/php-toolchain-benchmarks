@@ -306,7 +306,7 @@ final readonly class HtmlRenderer
                 return h;
             }
 
-            var CAT_LABELS={"Formatter":"Performance","Linter":"Performance","Cold":"Performance (Cold)","Hot":"Performance (Hot)"};
+            var CAT_LABELS={"Formatter":"Performance","Linter":"Performance","Cold":"Performance (Cold)","Hot":"Performance (Hot)","Guard Cold":"Performance (Cold)","Guard Hot":"Performance (Hot)"};
             function catLabel(cat){return CAT_LABELS[cat]||cat}
 
             function renderCategories(){

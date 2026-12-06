@@ -108,7 +108,7 @@ final readonly class Benchmark
                 match ($kind) {
                     ToolKind::Formatter => self::runFormatterBenchmarks($runner, $ctx),
                     ToolKind::Linter => self::runLinterBenchmarks($runner, $ctx),
-                    ToolKind::Analyzer, ToolKind::Guard => self::runColdHotBenchmarks($runner, $ctx),
+                    ToolKind::Analyzer, ToolKind::Guard => self::runColdHotBenchmarks($runner, $ctx, $kind),
                 };
             }
         }
@@ -138,9 +138,11 @@ final readonly class Benchmark
      * Analyzers and architecture guards: cold (uncached) runs for every tool,
      * then hot (cached) runs for the tools that support caching.
      */
-    private static function runColdHotBenchmarks(Runner $runner, RunContext $ctx): void
+    private static function runColdHotBenchmarks(Runner $runner, RunContext $ctx, ToolKind $kind): void
     {
-        $runner->runUncached($ctx);
-        $runner->runCached($ctx);
+        [$cold, $hot] = $kind->getCategories();
+
+        $runner->runUncached($ctx, $cold);
+        $runner->runCached($ctx, $hot);
     }
 }

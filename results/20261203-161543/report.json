@@ -12,13 +12,13 @@
             "Hot"
         ],
         "Architecture Guards": [
-            "Cold",
-            "Hot"
+            "Guard Cold",
+            "Guard Hot"
         ]
     },
     "projects": {
         "psl": {
-            "Cold": [
+            "Guard Cold": [
                 {
                     "tool": "Mago Guard 1.54.0",
                     "mean": 0.107908004,
@@ -70,7 +70,7 @@
                     "timed_out": false
                 }
             ],
-            "Hot": [
+            "Guard Hot": [
                 {
                     "tool": "StructArmed 0.22.24",
                     "mean": 0.110847987,
@@ -94,7 +94,7 @@
             ]
         },
         "wordpress": {
-            "Cold": [
+            "Guard Cold": [
                 {
                     "tool": "Mago Guard 1.56.0",
                     "mean": 0.1795406,
@@ -146,7 +146,7 @@
                     "timed_out": false
                 }
             ],
-            "Hot": [
+            "Guard Hot": [
                 {
                     "tool": "StructArmed 0.22.24",
                     "mean": 0.165899991,
@@ -170,7 +170,7 @@
             ]
         },
         "magento": {
-            "Cold": [
+            "Guard Cold": [
                 {
                     "tool": "StructArmed 0.22.24",
                     "mean": 1.778106829,
@@ -222,7 +222,7 @@
                     "timed_out": false
                 }
             ],
-            "Hot": [
+            "Guard Hot": [
                 {
                     "tool": "StructArmed 0.22.24",
                     "mean": 0.780693591,
